@@ -27,6 +27,7 @@
     /* 回到顶部按钮：白底白页面上要能看清，边框比卡片略实 */
     --bt-border: rgba(56, 42, 26, 0.14);
     --bt-icon: #6b6558;
+
 }
 
 :root[data-scheme="dark"] {
@@ -58,7 +59,7 @@
 }
 
 .article-content p {
-    margin: 0 0 1.1em;
+    margin: 0 0 0.9em;
 }
 
 .article-content h2,
@@ -103,6 +104,7 @@
     background: rgba(56, 42, 26, 0.045);
     margin-left: clamp(14px, 3.5vw, 26px);
     margin-right: clamp(14px, 3.5vw, 26px);
+    margin-block: 1.2em;
     width: auto;
     padding: 1em 1.3em;
     border-radius: 3px;
@@ -122,7 +124,7 @@ hr {
     box-shadow: var(--shadow-l1);
 }
 
-/* 分类标签统一为赭石色，避免主题按名称随机取色过于花哨 */
+/* 卡片顶部的标签胶囊统一为赭石色，避免主题按名称随机取色过于花哨 */
 .article-category a {
     background-color: rgba(140, 61, 43, 0.08) !important;
     color: #8c3d2b !important;
@@ -1150,5 +1152,52 @@ html.gate--passed .gate {
 @media (prefers-reduced-motion: reduce) {
     .gate {
         display: none !important;
+    }
+}
+
+/* ===== 藏诗笺（hidden 短代码）：诗句仍在引用块里，字上蒙一层透明的玻璃 ===== */
+
+/* 引用块版式沿用正文，只清掉段落自身的边距 */
+.spoiler-quote > p {
+    margin: 0;
+}
+
+/* 玻璃只覆盖文字：字宽不变、不会重排，模糊半径用 em，随正文字号一起缩放；
+   padding-block 把可点区域铺到行间，鼠标从两行之间划过不会闪 */
+.spoiler {
+    padding-block: 0.24em;
+    filter: blur(0.3em);
+    opacity: 0.78;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: filter 0.6s cubic-bezier(0.22, 0.68, 0.28, 1),
+        opacity 0.5s ease;
+}
+
+/* 悬停、键盘聚焦、触屏点开：玻璃化开，字慢慢清晰 */
+.spoiler:focus-visible,
+.spoiler.is-open {
+    filter: blur(0);
+    opacity: 1;
+}
+
+/* 只在真有指针悬停的设备上认 hover；触屏没有悬停，免得点过之后
+   手指离开仍被 :hover 粘住、盖不回去 */
+@media (hover: hover) {
+    .spoiler:hover {
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+.spoiler:focus-visible {
+    outline: 1px dashed var(--accent-color);
+    outline-offset: 6px;
+}
+
+/* 减弱动效：不做模糊过渡，直接显隐 */
+@media (prefers-reduced-motion: reduce) {
+    .spoiler {
+        transition: opacity 0.2s ease;
     }
 }

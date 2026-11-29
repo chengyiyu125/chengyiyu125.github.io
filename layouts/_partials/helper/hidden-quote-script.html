@@ -1,0 +1,23 @@
+{{- /*
+  藏诗笺：桌面靠悬停看清，触屏轻点揭开、再点盖上；键盘回车 / 空格同样可揭。
+  只在用到 hidden 短代码的文章里输出一次。
+*/ -}}
+{{- if and .IsPage (.HasShortcode "hidden") -}}
+<script>
+    (function () {
+        document.addEventListener('click', function (e) {
+            var spot = e.target.closest ? e.target.closest('.spoiler') : null;
+            if (!spot) return;
+            spot.classList.toggle('is-open');
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            var spot = e.target.closest ? e.target.closest('.spoiler') : null;
+            if (!spot) return;
+            e.preventDefault();
+            spot.classList.toggle('is-open');
+        });
+    })();
+</script>
+{{- end -}}

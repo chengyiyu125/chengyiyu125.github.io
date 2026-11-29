@@ -1,9 +1,11 @@
 {{- $IsList := .IsList -}}
 {{- $Page := .Page -}}
 <div class="article-details">
-    {{ if $Page.Params.categories }}
+    {{- /* 卡片顶部显示文章的标签（tags），不再显示分类；
+           沿用主题给 .article-category 的布局，只是换数据源 */ -}}
+    {{ if $Page.Params.tags }}
     <header class="article-category">
-        {{ range ($Page.GetTerms "categories") }}
+        {{ range ($Page.GetTerms "tags") }}
             {{ $color := partial "helper/color-from-str" .LinkTitle }}
             {{ $BackgroundColor := default $color.BackgroundColor .Params.style.background }}
             {{ $TextColor := default $color.TextColor .Params.style.color }}
