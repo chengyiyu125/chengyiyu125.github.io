@@ -32,9 +32,10 @@
 
     {{ if and $IsList (not ($Page.Params.description)) }}
         {{ with $Page.Summary }}
-            {{ $text := . | plainify | htmlUnescape | chomp }}
+            {{/* 只取第一段：从渲染后的 HTML 里取第一个 <p>，天然跳过 ###/## 标题行 */}}
+            {{ $text := index (findRE `<p[^>]*>(?s).*?</p>` $Page.Content 1) 0 | plainify | htmlUnescape | chomp }}
             {{/* 正文首行常是标题，摘要里去掉，避免与卡片标题重复 */}}
-            {{ $text = replaceRE (printf "^\\s*%s\\s*" $Page.Title) "" $text }}
+            {{ $text = replaceRE (printf `^\s*%s\s*` $Page.Title) "" $text }}
             {{ if $text }}
             <div class="article-summary">
                 {{ $text | truncate 90 }}

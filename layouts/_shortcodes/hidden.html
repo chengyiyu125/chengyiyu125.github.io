@@ -1,9 +1,7 @@
 {{- /*
-  藏诗笺：诗句仍旧排在引用块里，只在文字上盖一层透明的玻璃——字看得见轮廓，
-  辨不清内容。鼠标移上去（或键盘聚焦、触屏轻点）慢慢清晰。
+  藏诗笺：内容以行内 <small> 排在正文里（不是块），字上蒙一层透明的玻璃——
+  看得见轮廓，辨不清内容。鼠标移上去（或键盘聚焦、触屏轻点）慢慢清晰。
   用法：
-    {{< hidden >}}诗句……{{< /hidden >}}
+    {{< hidden >}}内容……{{< /hidden >}}
 */ -}}
-<blockquote class="spoiler-quote">
-    <p><span class="spoiler" role="button" tabindex="0" aria-label="轻点揭开诗句">{{- .Inner | strings.TrimSpace -}}</span></p>
-</blockquote>
+<p><small class="spoiler" role="button" tabindex="0" aria-label="轻点揭开内容">{{- .Inner | strings.TrimSpace -}}</small></p>
