@@ -7,6 +7,14 @@ theme = "hugo-theme-stack"
 [pagination]
   pagerSize = 10
 
+# 关闭 RSS：不再生成任何 index.xml，订阅源彻底下线
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+  page = ["HTML"]
+
 [markup.goldmark.renderer]
   unsafe = true
 
