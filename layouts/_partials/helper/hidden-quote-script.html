@@ -1,8 +1,16 @@
 {{- /*
   藏诗笺：桌面靠悬停看清，触屏轻点揭开、再点盖上；键盘回车 / 空格同样可揭。
-  只在用到 hidden 短代码的文章里输出一次。
+  只在用到 hidden 短代码的页面上输出一次；列表页（如「一隙」）看子页面有没有用到。
 */ -}}
-{{- if and .IsPage (.HasShortcode "hidden") -}}
+{{- $need := false -}}
+{{- if .IsPage -}}
+    {{- $need = .HasShortcode "hidden" -}}
+{{- else -}}
+    {{- range .RegularPages -}}
+        {{- if .HasShortcode "hidden" -}}{{- $need = true -}}{{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- if $need -}}
 <script>
     (function () {
         document.addEventListener('click', function (e) {

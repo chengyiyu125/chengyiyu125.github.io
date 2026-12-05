@@ -1,0 +1,19 @@
+{{- /* 月份题款：2026-12 → 二〇二六年十二月 */ -}}
+{{- $t := . -}}
+{{- $digits := slice "〇" "一" "二" "三" "四" "五" "六" "七" "八" "九" -}}
+{{- $year := "" -}}
+{{- range split (printf "%d" $t.Year) "" -}}
+    {{- $year = printf "%s%s" $year (index $digits (int .)) -}}
+{{- end -}}
+{{- $m := int $t.Month -}}
+{{- $month := "" -}}
+{{- if lt $m 10 -}}
+    {{- $month = index $digits $m -}}
+{{- else if eq $m 10 -}}
+    {{- $month = "十" -}}
+{{- else if eq $m 11 -}}
+    {{- $month = "十一" -}}
+{{- else -}}
+    {{- $month = "十二" -}}
+{{- end -}}
+{{- printf "%s年%s月" $year $month -}}

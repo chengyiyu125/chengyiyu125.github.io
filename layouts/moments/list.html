@@ -1,0 +1,55 @@
+{{ define "main" }}
+    {{- /* 一隙：碎碎念时间流。每条是一个 content/moments/*.md，
+           front matter 只需 date（可选 tags），正文即内容，标题不显示。 */ -}}
+    <header class="moments-header">
+        <h1 class="moments-title">{{ .Title }}</h1>
+        {{ with .Params.description }}
+            <p class="moments-desc">{{ . }}</p>
+        {{ end }}
+    </header>
+
+    {{- $pages := sort .RegularPages "Date" "desc" -}}
+    {{- $paginator := .Paginate $pages 20 -}}
+
+    {{- range $paginator.Pages.GroupByDate "2006-01" }}
+        {{- $monthPage := index .Pages 0 }}
+        <div class="moments-month">
+            <span>{{ partial "helper/cn-month" $monthPage.Date }}</span>
+        </div>
+
+        {{- range .Pages }}
+            <article class="moment" id="{{ .File.ContentBaseName | urlize }}">
+                <div class="moment__time">
+                    <span class="moment__day">{{ .Date.Format "01.02" }}</span>
+                    <span class="moment__clock">{{ .Date.Format "15:04" }}</span>
+                </div>
+                <div class="moment__body">
+                    {{- with .Params.tags }}
+                        <div class="moment__tags">
+                            {{- range . }}
+                                {{- with $.Site.GetPage (printf "/tags/%s" .) }}
+                                    <a class="moment__tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                                {{- else }}
+                                    <span class="moment__tag">{{ . }}</span>
+                                {{- end }}
+                            {{- end }}
+                        </div>
+                    {{- end }}
+                    <div class="moment__text">
+                        {{ .Content }}
+                    </div>
+                </div>
+            </article>
+        {{- end }}
+    {{- end }}
+
+    {{- if not $paginator.Pages }}
+        <p class="moments-empty">尚无碎碎念。风过留声，想起什么再来写。</p>
+    {{- end }}
+
+    {{- partial "pagination.html" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

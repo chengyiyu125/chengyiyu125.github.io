@@ -1,7 +1,27 @@
 {{- /*
-  藏诗笺：内容以行内 <small> 排在正文里（不是块），字上蒙一层透明的玻璃——
+  藏诗笺：内容以行内元素排在正文里（不是块），字上蒙一层透明的玻璃——
   看得见轮廓，辨不清内容。鼠标移上去（或键盘聚焦、触屏轻点）慢慢清晰。
   用法：
-    {{< hidden >}}内容……{{< /hidden >}}
+    {{< hidden >}}内容……{{< /hidden >}}                 独占一行，自成一段，正文字号
+    {{< hidden inline >}}内容……{{< /hidden >}}          嵌在句子中间，不断段
+    {{< hidden small >}}内容……{{< /hidden >}}           改用 <small>，字号比正文小一号
+    small 和 inline 可同时给：{{< hidden small inline >}}
 */ -}}
-<p><small class="spoiler" role="button" tabindex="0" aria-label="轻点揭开内容">{{- .Inner | strings.TrimSpace -}}</small></p>
+{{- $a := .Get 0 -}}
+{{- $b := .Get 1 -}}
+{{- $inline := or (eq $a "inline") (eq $b "inline") (.Get "inline") -}}
+{{- $small := or (eq $a "small") (eq $b "small") (.Get "small") -}}
+{{- $inner := .Inner | strings.TrimSpace -}}
+{{- if $inline -}}
+    {{- if $small -}}
+<small class="spoiler" role="button" tabindex="0" aria-label="轻点揭开内容">{{- $inner -}}</small>
+    {{- else -}}
+<span class="spoiler" role="button" tabindex="0" aria-label="轻点揭开内容">{{- $inner -}}</span>
+    {{- end -}}
+{{- else -}}
+    {{- if $small -}}
+<p><small class="spoiler" role="button" tabindex="0" aria-label="轻点揭开内容">{{- $inner -}}</small></p>
+    {{- else -}}
+<p><span class="spoiler" role="button" tabindex="0" aria-label="轻点揭开内容">{{- $inner -}}</span></p>
+    {{- end -}}
+{{- end -}}

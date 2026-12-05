@@ -1,0 +1,29 @@
+{{- $limit := default 5 .Params.limit -}}
+{{- /* 在「一隙」自己的页面及其单条详情上不重复列出这个小部件 */ -}}
+{{- if ne .Context.Section "moments" -}}
+    {{- with .Context.Site.GetPage "/moments" -}}
+        {{- $page := . -}}
+        {{- $moments := first $limit .RegularPages -}}
+        <section class="widget widget-moments">
+            <div class="widget-icon">
+                {{ partial "helper/icon" "dots" }}
+            </div>
+            <h2 class="widget-title section-title">
+                <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+            </h2>
+            {{- with $moments }}
+                <div class="widget-moment--list">
+                    {{- range . }}
+                        <a class="widget-moment" href="{{ .RelPermalink }}">
+                            <span class="widget-moment__date">{{ .Date.Format "01.02" }}</span>
+                            {{- /* 藏诗笺里的内容在侧栏也不露，替换成省略号，避免剧透 */ -}}
+                            <span class="widget-moment__text">{{ .Summary | replaceRE `(?s)<small class="spoiler"[^>]*>.*?</small>` "……" | plainify | chomp | truncate 60 }}</span>
+                        </a>
+                    {{- end }}
+                </div>
+            {{- else }}
+                <p class="widget-moment__empty">尚无，静候。</p>
+            {{- end }}
+        </section>
+    {{- end -}}
+{{- end -}}

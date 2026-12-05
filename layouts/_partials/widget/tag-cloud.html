@@ -1,0 +1,3 @@
+{{- /* 侧栏标签云：与标签页词云共用一套稳定彩色（见 widget/taxonomy.html） */ -}}
+{{ $params := merge (dict "taxonomy" "tags" "title" (T "widget.tagCloud.title") "icon" "tag") .Params }}
+{{ partial "widget/taxonomy" (dict "Context" .Context "Params" $params) }}

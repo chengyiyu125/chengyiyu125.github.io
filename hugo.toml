@@ -74,8 +74,7 @@ theme = "hugo-theme-stack"
   [params.widgets]
     homepage = [
       { type = "search" },
-      { type = "archives", params = { limit = 4 } },
-      { type = "categories" },
+      { type = "moments", params = { limit = 5 } },
       { type = "tag-cloud", params = { limit = 20 } },
     ]
     page = [{ type = "toc" }]
@@ -90,7 +89,7 @@ theme = "hugo-theme-stack"
 
 [[menu.main]]
   identifier = "poetry"
-  name = "诗词"
+  name = "雕虫"
   url = "/poetry/"
   weight = 20
   [menu.main.params]
@@ -98,15 +97,23 @@ theme = "hugo-theme-stack"
 
 [[menu.main]]
   identifier = "booknotes"
-  name = "读书笔记"
+  name = "我闻"
   url = "/booknotes/"
   weight = 30
   [menu.main.params]
     icon = "archives"
 
 [[menu.main]]
+  identifier = "moments"
+  name = "一隙"
+  url = "/moments/"
+  weight = 35
+  [menu.main.params]
+    icon = "dots"
+
+[[menu.main]]
   identifier = "essays"
-  name = "随笔"
+  name = "狐言"
   url = "/essays/"
   weight = 40
   [menu.main.params]
@@ -122,7 +129,7 @@ theme = "hugo-theme-stack"
 
 [[menu.main]]
   identifier = "archives"
-  name = "时间轴"
+  name = "光阴"
   url = "/archives/"
   weight = 60
   [menu.main.params]

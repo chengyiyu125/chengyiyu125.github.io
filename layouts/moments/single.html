@@ -1,0 +1,32 @@
+{{ define "main" }}
+    {{- /* 单条碎碎念：只显示时间、标签与正文，不套文章页那套标题/日期/阅读时长 */ -}}
+    <article class="moment moment--single">
+        <div class="moment__time">
+            <span class="moment__day">{{ .Date.Format "01.02" }}</span>
+            <span class="moment__clock">{{ .Date.Format "15:04" }}</span>
+        </div>
+        <div class="moment__body">
+            {{- with .Params.tags }}
+                <div class="moment__tags">
+                    {{- range . }}
+                        {{- with $.Site.GetPage (printf "/tags/%s" .) }}
+                            <a class="moment__tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                        {{- else }}
+                            <span class="moment__tag">{{ . }}</span>
+                        {{- end }}
+                    {{- end }}
+                </div>
+            {{- end }}
+            <div class="moment__text">
+                {{ .Content }}
+            </div>
+            <p class="moment__back">
+                <a href="{{ (.Site.GetPage "/moments").RelPermalink }}">← 回一隙</a>
+            </p>
+        </div>
+    </article>
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

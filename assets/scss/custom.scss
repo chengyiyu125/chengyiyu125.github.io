@@ -5,50 +5,50 @@
     --sys-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
     --article-font-family: var(--base-font-family);
 
-    /* 纸面纯白，卡片浅灰，靠底色与投影分出层次 */
-    --body-background: #ffffff;
-    --body-text-color: #4a4a4a;
+    /* 寒素：近白纸底，卡片纯白浮起，蓝灰作主色 */
+    --body-background: #faf9f7;
+    --body-text-color: #2b2c2a;
 
-    --card-background: #faf9f6;
-    --card-background-selected: #faf8f4;
-    --card-text-color-main: #2b2b2b;
-    --card-text-color-secondary: #5c5c5c;
-    --card-text-color-tertiary: #8a8578;
-    --card-separator-color: rgba(56, 42, 26, 0.09);
-    --card-border-color: rgba(56, 42, 26, 0.05);
-    --card-border-radius: 5px;
-    --shadow-l1: 0 1px 2px rgba(56, 42, 26, 0.06), 0 4px 12px rgba(56, 42, 26, 0.07), 0 16px 32px -20px rgba(56, 42, 26, 0.28);
+    --card-background: #ffffff;
+    --card-background-selected: #f7f6f3;
+    --card-text-color-main: #2b2c2a;
+    --card-text-color-secondary: #6e6b66;
+    --card-text-color-tertiary: #a5a19b;
+    --card-separator-color: rgba(43, 44, 42, 0.08);
+    --card-border-color: rgba(43, 44, 42, 0.06);
+    --card-border-radius: 10px;
+    --shadow-l1: 0 1px 2px rgba(43, 44, 42, 0.04), 0 10px 30px -18px rgba(43, 44, 42, 0.16);
 
-    --accent-color: #8c3d2b;
-    --accent-color-darker: #6f2f21;
+    --accent-color: #3d4a5c;
+    --accent-color-darker: #2f3a49;
     --accent-color-text: #ffffff;
-    --tag-border-radius: 3px;
+    --tag-border-radius: 4px;
 
-    /* 回到顶部按钮：白底白页面上要能看清，边框比卡片略实 */
-    --bt-border: rgba(56, 42, 26, 0.14);
-    --bt-icon: #6b6558;
+    /* 回到顶部按钮：白卡上要能看清，边框比卡片略实 */
+    --bt-border: rgba(43, 44, 42, 0.12);
+    --bt-icon: #6e6b66;
 
 }
 
 :root[data-scheme="dark"] {
-    --body-background: #141414;
-    --body-text-color: #b0b0b0;
+    --body-background: #131416;
+    --body-text-color: #a6a39e;
 
-    --card-background: #1f1f1f;
-    --card-background-selected: #2a2a2a;
-    --card-text-color-main: #e4e4e4;
-    --card-text-color-secondary: #b0b0b0;
-    --card-text-color-tertiary: #8a8a8a;
-    --card-separator-color: rgba(255, 255, 255, 0.09);
-    --card-border-color: rgba(255, 255, 255, 0.085);
-    --shadow-l1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+    --card-background: #1b1d20;
+    --card-background-selected: #23262a;
+    --card-text-color-main: #e9e8e5;
+    --card-text-color-secondary: #a6a39e;
+    --card-text-color-tertiary: #74716d;
+    --card-separator-color: rgba(255, 255, 255, 0.08);
+    --card-border-color: rgba(255, 255, 255, 0.07);
+    --shadow-l1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -14px rgba(0, 0, 0, 0.65);
 
-    --accent-color: #d48b6a;
-    --accent-color-darker: #e0a184;
-    --accent-color-text: #1b1b1b;
+    --accent-color: #9daec4;
+    --accent-color-darker: #b3c2d6;
+    --accent-color-text: #14161a;
 
-    --bt-border: rgba(255, 255, 255, 0.14);
-    --bt-icon: #b0b0b0;
+    --bt-border: rgba(255, 255, 255, 0.12);
+    --bt-icon: #a6a39e;
 }
 
 /* 正文阅读体验：中文行高、段距 */
@@ -101,13 +101,24 @@
 .article-page .article-content blockquote,
 .article-content blockquote {
     border-left: 3px solid var(--card-separator-color);
-    background: rgba(56, 42, 26, 0.045);
+    background: color-mix(in srgb, var(--accent-color) 5%, transparent);
     margin-left: clamp(14px, 3.5vw, 26px);
     margin-right: clamp(14px, 3.5vw, 26px);
     margin-block: 1.2em;
     width: auto;
     padding: 1em 1.3em;
     border-radius: 3px;
+}
+
+/* 引用块里只放一行藏诗笺时，竖线要看得见、上下别空成一条灰带 */
+.article-content blockquote:has(> p > .spoiler:only-child) {
+    border-left-color: color-mix(in srgb, var(--accent-color) 40%, transparent);
+    padding-block: 0.55em;
+}
+
+.article-content blockquote:has(> p > .spoiler:only-child) p {
+    margin: 0;
+    letter-spacing: 0.05em;
 }
 
 /* 分割线更浅 */
@@ -124,16 +135,16 @@ hr {
     box-shadow: var(--shadow-l1);
 }
 
-/* 卡片顶部的标签胶囊统一为赭石色，避免主题按名称随机取色过于花哨 */
+/* 卡片顶部的标签胶囊统一用主色，避免主题按名称随机取色过于花哨 */
 .article-category a {
-    background-color: rgba(140, 61, 43, 0.08) !important;
-    color: #8c3d2b !important;
+    background-color: color-mix(in srgb, var(--accent-color) 9%, transparent) !important;
+    color: var(--accent-color) !important;
     font-weight: 500;
 }
 
 :root[data-scheme="dark"] .article-category a {
-    background-color: rgba(212, 139, 106, 0.16) !important;
-    color: #d48b6a !important;
+    background-color: color-mix(in srgb, var(--accent-color) 16%, transparent) !important;
+    color: var(--accent-color) !important;
 }
 
 /* 列表摘要：诗词首页预览几行正文 */
@@ -222,8 +233,8 @@ hr {
 /* 头像角标：线性太极 */
 .site-avatar .emoji--taiji {
     padding: 5px;
-    color: #8c3d2b;
-    border: 1px solid rgba(140, 61, 43, 0.22);
+    color: var(--accent-color);
+    border: 1px solid color-mix(in srgb, var(--accent-color) 24%, transparent);
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
     line-height: 0;
 }
@@ -235,8 +246,8 @@ hr {
 }
 
 :root[data-scheme="dark"] .site-avatar .emoji--taiji {
-    color: #d48b6a;
-    border-color: rgba(212, 139, 106, 0.28);
+    color: var(--accent-color);
+    border-color: color-mix(in srgb, var(--accent-color) 30%, transparent);
 }
 
 /* 整页左右留白：内容不要贴着屏幕边缘 */
@@ -296,12 +307,12 @@ hr {
 
 .term-chip:hover {
     color: var(--accent-color);
-    border-color: rgba(140, 61, 43, 0.35);
+    border-color: color-mix(in srgb, var(--accent-color) 35%, transparent);
     background: var(--card-background-selected);
 }
 
 :root[data-scheme="dark"] .term-chip:hover {
-    border-color: rgba(212, 139, 106, 0.4);
+    border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
 }
 
 .timeline {
@@ -718,14 +729,14 @@ hr {
 
 /* 关键词高亮：改用淡赭色底，替代主题默认的荧光黄 */
 .search-result mark {
-    background: rgba(140, 61, 43, 0.1);
+    background: color-mix(in srgb, var(--accent-color) 10%, transparent);
     color: var(--accent-color);
     padding: 0 2px;
     border-radius: 2px;
 }
 
 html[data-scheme="dark"] .search-result mark {
-    background: rgba(212, 139, 106, 0.16);
+    background: color-mix(in srgb, var(--accent-color) 18%, transparent);
 }
 
 /* 无结果时页面别塌成一条，给 footer 留出呼吸空间 */
@@ -852,13 +863,13 @@ html[data-scheme="dark"] .pagination .page-link.current {
     line-height: 1.5;
     letter-spacing: 0.04em;
     text-decoration: none;
-    background: color-mix(in srgb, var(--tag-color, #8c3d2b) 7%, transparent);
-    border: 1px solid color-mix(in srgb, var(--tag-color, #8c3d2b) 17%, transparent);
+    background: color-mix(in srgb, var(--tag-color, var(--accent-color)) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tag-color, var(--accent-color)) 17%, transparent);
     transition: background-color 0.18s ease, border-color 0.18s ease;
 
     &:hover {
-        background: color-mix(in srgb, var(--tag-color, #8c3d2b) 14%, transparent);
-        border-color: color-mix(in srgb, var(--tag-color, #8c3d2b) 34%, transparent);
+        background: color-mix(in srgb, var(--tag-color, var(--accent-color)) 14%, transparent);
+        border-color: color-mix(in srgb, var(--tag-color, var(--accent-color)) 34%, transparent);
     }
 }
 
@@ -879,21 +890,39 @@ html[data-scheme="dark"] .pagination .page-link.current {
    这样紧挨着的「分类」widget 不会被衬成两种不同的胶囊样式 */
 .tagCloud-tags--colored a {
     color: var(--tag-color, var(--accent-color)) !important;
-    background: color-mix(in srgb, var(--tag-color, #8c3d2b) 6%, var(--card-background)) !important;
+    background: color-mix(in srgb, var(--tag-color, var(--accent-color)) 6%, var(--card-background)) !important;
 
     &:hover {
-        background: color-mix(in srgb, var(--tag-color, #8c3d2b) 12%, var(--card-background)) !important;
+        background: color-mix(in srgb, var(--tag-color, var(--accent-color)) 12%, var(--card-background)) !important;
     }
 }
 
-/* 暗色下提亮，传统的深色系在深底上会糊成一团 */
-:root[data-scheme="dark"] .term-cloud__item,
-:root[data-scheme="dark"] .tagCloud-tags--colored a {
-    color: color-mix(in srgb, var(--tag-color, #d48b6a) 66%, #ffffff);
+/* 暗色下提亮：传统深色在深底会糊成一团，底色也要加深才看得出色相 */
+:root[data-scheme="dark"] .term-cloud__item {
+    color: color-mix(in srgb, var(--tag-color, var(--accent-color)) 62%, #ffffff);
 }
 
 :root[data-scheme="dark"] .tagCloud-tags--colored a {
-    color: color-mix(in srgb, var(--tag-color, #d48b6a) 66%, #ffffff) !important;
+    color: color-mix(in srgb, var(--tag-color, var(--accent-color)) 52%, #ffffff) !important;
+    background: color-mix(in srgb, var(--tag-color, var(--accent-color)) 18%, var(--card-background)) !important;
+}
+
+/* 侧栏标签云：名字后跟篇数，小一号、次级色，不用括号免得像正文 */
+.tagCloud-tags a {
+    white-space: nowrap;
+}
+
+.tagCloud-tags a .tagCloud__count {
+    margin-left: 0.45em;
+    font-size: 0.76em;
+    color: inherit;
+    opacity: 0.66;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 暗色下 tertiary 几乎沉进底色，空态提一档 */
+:root[data-scheme="dark"] .widget-moment__empty {
+    color: var(--card-text-color-secondary);
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -980,6 +1009,12 @@ html[data-scheme="dark"] .pagination .page-link.current {
    ────────────────────────────────────────────────────────── */
 body:not(.article-page) .right-sidebar .widget-title {
     display: none;
+}
+
+/* 例外：「一隙」保留标题。空态时只有图标和一句「尚无，静候」，
+   没有标题就认不出是哪一栏在等 */
+body:not(.article-page) .right-sidebar .widget-moments .widget-title {
+    display: block;
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -1155,7 +1190,7 @@ html.gate--passed .gate {
     }
 }
 
-/* ===== 藏诗笺（hidden 短代码）：内容以行内 small 排在正文里，字上蒙一层透明的玻璃 ===== */
+/* ===== 藏诗笺（hidden 短代码）：内容以行内元素排在正文里，字上蒙一层透明的玻璃 ===== */
 
 /* 玻璃只覆盖文字：字宽不变、不会重排，模糊半径用 em，随字号一起缩放；
    padding-block 把可点区域铺到行间，鼠标从两行之间划过不会闪 */
@@ -1194,5 +1229,213 @@ html.gate--passed .gate {
 @media (prefers-reduced-motion: reduce) {
     .spoiler {
         transition: opacity 0.2s ease;
+    }
+}
+
+/* ===== 一隙（碎碎念）：不用卡片，一条一条排成时间流 ===== */
+.moments-header {
+    margin: 0 0 1.8em;
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--card-separator-color);
+}
+
+.moments-title {
+    margin: 0 0 0.35em;
+    font-size: 2.1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--card-text-color-main);
+}
+
+.moments-desc {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.05em;
+    color: var(--card-text-color-tertiary);
+}
+
+/* 月份题款：小字 + 一条渐隐细线 */
+.moments-month {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    margin: 2em 0 1.1em;
+    font-size: 1.2rem;
+    letter-spacing: 0.18em;
+    color: var(--card-text-color-tertiary);
+}
+
+.moments-month::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--card-separator-color);
+}
+
+/* 单条：左边日期时间，右边正文 */
+.moment {
+    display: grid;
+    grid-template-columns: 4.2em minmax(0, 1fr);
+    gap: 1.2em;
+    padding-bottom: 1.1em;
+    margin-bottom: 1.1em;
+    border-bottom: 1px solid var(--card-border-color);
+}
+
+.moment__time {
+    padding-top: 0.3em;
+    text-align: right;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--card-text-color-tertiary);
+    font-variant-numeric: tabular-nums;
+}
+
+.moment__day,
+.moment__clock {
+    display: block;
+}
+
+.moment__clock {
+    opacity: 0.72;
+}
+
+.moment__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin-bottom: 0.55em;
+}
+
+.moment__tag {
+    font-size: 1.12rem;
+    letter-spacing: 0.03em;
+    padding: 0.12em 0.5em;
+    border-radius: var(--tag-border-radius);
+    background: color-mix(in srgb, var(--accent-color) 8%, transparent);
+    color: var(--accent-color);
+}
+
+:root[data-scheme="dark"] .moment__tag {
+    background: color-mix(in srgb, var(--accent-color) 16%, transparent);
+    color: var(--accent-color);
+}
+
+.moment__text {
+    font-size: 1.55rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    color: var(--card-text-color-main);
+    overflow-wrap: break-word;
+}
+
+.moment__text p {
+    margin: 0 0 0.6em;
+}
+
+.moment__text p:last-child {
+    margin-bottom: 0;
+}
+
+.moment__text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.moment__text blockquote {
+    margin: 0.6em 0;
+}
+
+.moments-empty {
+    padding: 3em 0;
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--card-text-color-tertiary);
+}
+
+/* 单条详情页：只留时间和正文，底下给一条回路 */
+.moment--single {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.moment--single .moment__text {
+    font-size: 1.6rem;
+}
+
+.moment__back {
+    margin: 1.6em 0 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+}
+
+.moment__back a {
+    color: var(--card-text-color-tertiary);
+}
+
+.moment__back a:hover {
+    color: var(--accent-color);
+}
+
+/* 侧栏「一隙」小部件 */
+.widget-moment--list {
+    display: flex;
+    flex-direction: column;
+}
+
+.widget-moment {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7em;
+    padding: 0.5em 0;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--card-text-color-secondary);
+    border-bottom: 1px solid var(--card-border-color);
+}
+
+.widget-moment:last-child {
+    border-bottom: 0;
+}
+
+.widget-moment__date {
+    flex: none;
+    font-size: 1.12rem;
+    color: var(--card-text-color-tertiary);
+    font-variant-numeric: tabular-nums;
+}
+
+.widget-moment__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 一隙尚无内容时的占位，避免右栏空成一块白 */
+.widget-moment__empty {
+    margin: 0.2em 0 0;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    color: var(--card-text-color-tertiary);
+}
+
+/* 标题与「尚无，静候」之间不必隔一个段距 */
+.widget-moments .widget-title {
+    margin-bottom: 0.35em;
+}
+
+@media (max-width: 767px) {
+    .moment {
+        grid-template-columns: 3.6em minmax(0, 1fr);
+        gap: 0.9em;
+    }
+
+    .moment__text {
+        font-size: 1.5rem;
     }
 }
