@@ -1,12 +1,23 @@
 /* 小鱼斋 · Stack 主题中式适配（预览用） */
 
+/* 装了霞鹜文楷的机器：给「本机字体」单独一个族名，排在字体栈最前面。
+   原因：jsDelivr 那套 webfont 的族名也叫 "LXGW WenKai"，一旦它排在首位，
+   浏览器会去下载网络字体，等它的这段时间先拿兜底字体顶上——就是点进页面时
+   那一下「先宋/仿宋，再变楷」的闪烁。local() 命中则零请求、零闪烁；
+   没装字体的机器 local 落空，自动落到后面的 webfont。 */
+@font-face {
+    font-family: "WenKaiLocal";
+    src: local("LXGW WenKai"), local("霞鹜文楷"), local("LXGW WenKai GB"),
+        local("LXGW WenKai Screen");
+    font-display: swap;
+}
+
 :root {
     /* 宋体：全站已改用楷，这套只留给门厅（.gate 里显式钉住，见下方 .gate 块） */
     --song-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-    /* 霞鹜文楷（字体由 baseof.html 从 jsDelivr 引入），全站正文字与界面文字统一用它；
-       本地装了「霞鹜文楷」的走 local，未装/加载失败时退回仿宋，字形气质相近 */
-    --kai-font-family: "LXGW WenKai", "LXGW WenKai GB", "LXGW WenKai Screen", "霞鹜文楷",
-        "FangSong", "STFangsong", "FangSong_GB2312", "仿宋", serif;
+    /* 霞鹜文楷：先本机（WenKaiLocal），再走 jsDelivr 的分片 webfont，最后退回仿宋 */
+    --kai-font-family: "WenKaiLocal", "LXGW WenKai", "LXGW WenKai GB", "LXGW WenKai Screen",
+        "霞鹜文楷", "FangSong", "STFangsong", "FangSong_GB2312", "仿宋", serif;
     --base-font-family: var(--kai-font-family);
     --sys-font-family: var(--kai-font-family);
     --article-font-family: var(--kai-font-family);

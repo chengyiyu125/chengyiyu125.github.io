@@ -2,9 +2,8 @@
 <html lang="{{ .Site.Language.Locale }}" dir="{{ default `ltr` .Language.Direction }}">
     <head>
         {{- partial "head/head.html" . -}}
-        {{- /* 霞鹜文楷（LXGW WenKai）：全站统一字体，只有门厅（.gate）在样式里钉回宋体/仿宋。
-               jsDelivr 的分片包，浏览器按 unicode-range 只取用到的字形，一行十几字约几十 KB。
-               换自托管就把下面两行指向 /fonts/lxgwwenkai.css 之类。 */ -}}
+        {{- /* 霞鹜文楷：本机装了就用本机（见 custom.scss 的 WenKaiLocal @font-face），
+               没装才走 jsDelivr 的分片包；浏览器按 unicode-range 只取用到的字形。 */ -}}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
         {{- block "head" . -}}{{ end }}
