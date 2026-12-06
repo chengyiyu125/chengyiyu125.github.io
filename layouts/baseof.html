@@ -2,6 +2,11 @@
 <html lang="{{ .Site.Language.Locale }}" dir="{{ default `ltr` .Language.Direction }}">
     <head>
         {{- partial "head/head.html" . -}}
+        {{- /* 霞鹜文楷（LXGW WenKai）：只给门厅题词与侧栏副标题用，等宽/正文不动。
+               jsDelivr 的分片包，浏览器按 unicode-range 只取用到的字形，一行十几字约几十 KB。
+               换自托管就把下面两行指向 /fonts/lxgwwenkai.css 之类。 */ -}}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
         {{- block "head" . -}}{{ end }}
     </head>
     <body class="{{ block `body-class` . }}{{ end }}">

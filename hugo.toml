@@ -35,7 +35,7 @@ theme = "hugo-theme-stack"
     avatar = "img/profile.jpg"
     # 头像角标：线性太极（模板内联 SVG，值仅作开关）
     emoji = "taiji"
-    subtitle = "我到青山今是客，他年应与白云归。"
+    subtitle = "我见人间自在，无非山里逍遥。"
 
   [params.article]
     headingAnchor = true
