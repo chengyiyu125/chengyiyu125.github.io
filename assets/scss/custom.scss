@@ -1256,6 +1256,8 @@ html.gate--passed .gate {
 
 .moments-desc {
     margin: 0;
+    /* 一句题词，与正文同用楷 */
+    font-family: var(--kai-font-family);
     font-size: 1.35rem;
     letter-spacing: 0.05em;
     color: var(--card-text-color-tertiary);
@@ -1329,6 +1331,8 @@ html.gate--passed .gate {
 }
 
 .moment__text {
+    /* 碎念与正文同为「读的文字」，一并走霞鹜文楷 */
+    font-family: var(--kai-font-family);
     font-size: 1.55rem;
     line-height: 1.9;
     letter-spacing: 0.02em;
@@ -1420,6 +1424,8 @@ html.gate--passed .gate {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* 侧栏碎念摘要与一隙列表同字体 */
+    font-family: var(--kai-font-family);
 }
 
 /* 一隙尚无内容时的占位，避免右栏空成一块白 */
