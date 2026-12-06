@@ -1,13 +1,14 @@
 /* 小鱼斋 · Stack 主题中式适配（预览用） */
 
 :root {
-    --base-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-    --sys-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-    /* 霞鹜文楷（字体由 baseof.html 从 jsDelivr 引入），侧栏副标题与正文用；门厅题词仍是仿宋。
+    /* 宋体：全站已改用楷，这套只留给门厅（.gate 里显式钉住，见下方 .gate 块） */
+    --song-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+    /* 霞鹜文楷（字体由 baseof.html 从 jsDelivr 引入），全站正文字与界面文字统一用它；
        本地装了「霞鹜文楷」的走 local，未装/加载失败时退回仿宋，字形气质相近 */
     --kai-font-family: "LXGW WenKai", "LXGW WenKai GB", "LXGW WenKai Screen", "霞鹜文楷",
         "FangSong", "STFangsong", "FangSong_GB2312", "仿宋", serif;
-    /* 正文用楷；想换回宋体，把下行改成 var(--base-font-family) 即可 */
+    --base-font-family: var(--kai-font-family);
+    --sys-font-family: var(--kai-font-family);
     --article-font-family: var(--kai-font-family);
 
     /* 寒素：近白纸底，卡片纯白浮起，蓝灰作主色 */
@@ -1039,6 +1040,9 @@ body:not(.article-page) .right-sidebar .widget-moments .widget-title {
     align-items: center;
     justify-content: center;
     background: var(--body-background, #ffffff);
+    /* 全站换楷后，门厅整块钉回宋体，保持开站时的原样：
+       题词与标题另有仿宋声明，按钮与年款原本继承宋体 */
+    font-family: var(--song-font-family);
 }
 
 .gate__inner {
