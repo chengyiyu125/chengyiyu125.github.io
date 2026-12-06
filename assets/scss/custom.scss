@@ -3,11 +3,12 @@
 :root {
     --base-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
     --sys-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-    --article-font-family: var(--base-font-family);
-    /* 题词字体：霞鹜文楷（字体由 baseof.html 从 jsDelivr 引入）。
+    /* 霞鹜文楷（字体由 baseof.html 从 jsDelivr 引入），门厅题词、侧栏副标题与正文共用。
        本地装了「霞鹜文楷」的走 local，未装/加载失败时退回仿宋，字形气质相近 */
-    --verse-font-family: "LXGW WenKai", "LXGW WenKai GB", "LXGW WenKai Screen", "霞鹜文楷",
+    --kai-font-family: "LXGW WenKai", "LXGW WenKai GB", "LXGW WenKai Screen", "霞鹜文楷",
         "FangSong", "STFangsong", "FangSong_GB2312", "仿宋", serif;
+    /* 正文用楷；想换回宋体，把下行改成 var(--base-font-family) 即可 */
+    --article-font-family: var(--kai-font-family);
 
     /* 寒素：近白纸底，卡片纯白浮起，蓝灰作主色 */
     --body-background: #faf9f7;
@@ -93,7 +94,7 @@
     letter-spacing: 0.06em;
     line-height: 1.7;
     /* 与门厅题词同一条联语，同用霞鹜文楷 */
-    font-family: var(--verse-font-family);
+    font-family: var(--kai-font-family);
     /* 简介只有一句，折行时让两行长度接近，避免末行只剩一两个字 */
     text-wrap: balance;
 }
@@ -1089,7 +1090,7 @@ body:not(.article-page) .right-sidebar .widget-moments .widget-title {
     align-items: center;
     gap: 16px;
     /* 霞鹜文楷：楷体骨架带笔锋，比仿宋更松活，配这行词 */
-    font-family: var(--verse-font-family);
+    font-family: var(--kai-font-family);
     font-size: clamp(1.4rem, 2.2vw, 1.7rem);
     letter-spacing: 0.04em;
     color: var(--body-text-color);
