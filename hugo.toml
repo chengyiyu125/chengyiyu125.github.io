@@ -109,7 +109,7 @@ theme = "hugo-theme-stack"
   url = "/moments/"
   weight = 35
   [menu.main.params]
-    icon = "dots"
+    icon = "glint"
 
 [[menu.main]]
   identifier = "essays"
