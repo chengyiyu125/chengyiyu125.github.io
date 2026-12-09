@@ -1025,7 +1025,7 @@ html[data-scheme="dark"] .pagination .page-link.current {
    右栏 widget 只留图标，去掉「一隙 / 时间轴 / 分类 / 标签云」标题文字。
    文章页（body.article-page）的「目录」「相关文章」标题不受影响；
    搜索框的「搜索」label 不是 .widget-title，也保留。
-   「一隙」标题同样隐藏，仅凭羽毛笔图标辨认（与标签 widget 一致）。
+   「一隙」标题同样隐藏，仅凭星芒图标辨认（与标签 widget 一致）。
    ────────────────────────────────────────────────────────── */
 body:not(.article-page) .right-sidebar .widget-title {
     display: none;
