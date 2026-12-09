@@ -1022,18 +1022,13 @@ html[data-scheme="dark"] .pagination .page-link.current {
 }
 
 /* ──────────────────────────────────────────────────────────
-   右栏 widget 只留图标，去掉「时间轴 / 分类 / 标签云」标题文字。
+   右栏 widget 只留图标，去掉「一隙 / 时间轴 / 分类 / 标签云」标题文字。
    文章页（body.article-page）的「目录」「相关文章」标题不受影响；
    搜索框的「搜索」label 不是 .widget-title，也保留。
+   「一隙」标题同样隐藏，仅凭羽毛笔图标辨认（与标签 widget 一致）。
    ────────────────────────────────────────────────────────── */
 body:not(.article-page) .right-sidebar .widget-title {
     display: none;
-}
-
-/* 例外：「一隙」保留标题。空态时只有图标和一句「尚无，静候」，
-   没有标题就认不出是哪一栏在等 */
-body:not(.article-page) .right-sidebar .widget-moments .widget-title {
-    display: block;
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -1450,11 +1445,6 @@ html.gate--passed .gate {
     line-height: 1.6;
     letter-spacing: 0.06em;
     color: var(--card-text-color-tertiary);
-}
-
-/* 标题与「尚无，静候」之间不必隔一个段距 */
-.widget-moments .widget-title {
-    margin-bottom: 0.35em;
 }
 
 @media (max-width: 767px) {
