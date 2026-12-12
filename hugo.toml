@@ -32,9 +32,7 @@ theme = "hugo-theme-stack"
 
   [params.sidebar]
     compact = false
-    avatar = "img/profile.jpg"
-    # 头像角标：线性太极（模板内联 SVG，值仅作开关）
-    emoji = "taiji"
+    avatar = "img/baobao.png"
     subtitle = "我见人间自在，无非山里逍遥。"
 
   [params.article]
