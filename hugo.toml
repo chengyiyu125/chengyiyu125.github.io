@@ -32,7 +32,7 @@ theme = "hugo-theme-stack"
 
   [params.sidebar]
     compact = false
-    avatar = "img/baobao.png"
+    avatar = "img/caishen-baobao-center.png"
     subtitle = "我见人间自在，无非山里逍遥。"
 
   [params.article]
