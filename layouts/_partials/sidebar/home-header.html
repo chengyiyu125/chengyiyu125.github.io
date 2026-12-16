@@ -1,0 +1,113 @@
+{{- /*
+    首页横向头部（替代原左侧栏）：
+    站名 + 题词 + 头像 + 昵称 + 横向导航，无背景图、无卡片。
+    昵称读 params.sidebar.nickname；年款按当前日期推干支年与季月（与门厅 javascript 同规则）。
+*/ -}}
+{{- $page := . -}}
+{{- $avatar := partial "helper/image" (dict "Image" .Site.Params.sidebar.avatar "Resources" resources "Context" .) -}}
+{{- $nickname := .Site.Params.sidebar.nickname | default "维垣" -}}
+{{- $now := now -}}
+{{- $year := $now.Year -}}
+{{- if or (eq $now.Month 1) (and (eq $now.Month 2) (lt $now.Day 4)) -}}
+    {{- $year = sub $year 1 -}}
+{{- end -}}
+{{- $stems := slice "甲" "乙" "丙" "丁" "戊" "己" "庚" "辛" "壬" "癸" -}}
+{{- $branches := slice "子" "丑" "寅" "卯" "辰" "巳" "午" "未" "申" "酉" "戌" "亥" -}}
+{{- $stem := index $stems (mod (sub $year 4) 10) -}}
+{{- $branch := index $branches (mod (sub $year 4) 12) -}}
+{{- $month := int $now.Month -}}
+{{- $season := cond (in (slice 3 4 5) $month) "春" (cond (in (slice 6 7 8) $month) "夏" (cond (in (slice 9 10 11) $month) "秋" "冬")) -}}
+{{- $sign := printf "%s%s年 · %s月" $stem $branch $season -}}
+<div class="home-head-slot">
+<div class="home-head-wrap">
+    <header class="home-head">
+        <div class="home-head__top">
+            <div class="home-head__brand">
+                {{ if .IsHome }}
+                    <h1 class="home-head__name"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
+                {{ else }}
+                    <p class="home-head__name"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></p>
+                {{ end }}
+                {{ with .Site.Params.sidebar.subtitle }}
+                    <p class="home-head__sub">{{ . }}</p>
+                {{ end }}
+            </div>
+            {{ if .Site.Params.colorScheme.toggle }}
+                <button class="home-head__tool" id="dark-mode-toggle" type="button" title="{{ T `darkMode` }}" aria-label="{{ T `darkMode` }}">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                </button>
+            {{ end }}
+        </div>
+
+        <div class="home-head__identity">
+            {{ with $avatar }}
+                <figure class="home-head__avatar">
+                    <a href="{{ $.Site.Home.RelPermalink }}" aria-label="{{ $.Site.Title }}">
+                        <img src="{{ .Permalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Site.Title }}头像" loading="lazy">
+                    </a>
+                </figure>
+            {{ end }}
+            <div class="home-head__id">
+                <p class="home-head__meta">
+                    <span class="home-head__nick">{{ $nickname }}</span>
+                    <span class="home-head__sign">{{ $sign }}</span>
+                </p>
+                <nav class="home-head__nav" aria-label="主导航">
+                    {{- /* 标签与搜索由右栏 widget 承担，横向菜单里不再重复 */ -}}
+                    {{ range .Site.Menus.main }}
+                        {{- if not (in (slice "tags" "search") .Identifier) }}
+                            {{- $active := false -}}
+                            {{- if eq .URL "/" -}}
+                                {{- $active = $page.IsHome -}}
+                            {{- else -}}
+                                {{- $active = or (eq $page.RelPermalink .URL) (hasPrefix $page.RelPermalink .URL) -}}
+                            {{- end -}}
+                            <a class="home-head__nav-item{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if .Params.newTab }} target="_blank" rel="noopener"{{ end }}{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                        {{- end }}
+                    {{ end }}
+                </nav>
+            </div>
+        </div>
+    </header>
+</div>
+</div>
+{{- /* 滚动过原头部后切换为固定紧凑导航栏；槽位保留原高度避免正文跳动 */ -}}
+<script>
+(function () {
+    var slot = document.querySelector('.home-head-slot');
+    if (!slot) return;
+    var head = slot.querySelector('.home-head');
+    var root = document.documentElement;
+    var naturalH = 0;
+
+    function measure() {
+        var stuck = slot.classList.contains('is-stuck');
+        if (stuck) slot.classList.remove('is-stuck');
+        slot.style.minHeight = '';
+        naturalH = slot.offsetHeight;
+        slot.style.minHeight = naturalH + 'px';
+        if (stuck) slot.classList.add('is-stuck');
+    }
+
+    function update() {
+        if (!naturalH) measure();
+        var stuck = window.scrollY > Math.max(80, naturalH - 64);
+        if (stuck !== slot.classList.contains('is-stuck')) {
+            slot.classList.toggle('is-stuck', stuck);
+            root.classList.toggle('head-stuck', stuck);
+            if (stuck) {
+                requestAnimationFrame(function () {
+                    var bar = slot.querySelector('.home-head-wrap');
+                    if (bar) root.style.setProperty('--head-bar-h', bar.offsetHeight + 'px');
+                });
+            }
+        }
+    }
+
+    measure();
+    window.addEventListener('resize', function () { measure(); update(); });
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+})();
+</script>

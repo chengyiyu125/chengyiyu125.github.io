@@ -1,0 +1,118 @@
+{{- /* 时间轴页顶部的行迹热力图：按日统计文章篇数，只铺实际有内容的时段到当前周。
+       输入 dict: pages（时间轴同一份文章集合）、now（构建时间） */ -}}
+{{- $pages := .pages -}}
+{{- $now := .now -}}
+{{- if $pages -}}
+    {{- $s := newScratch -}}
+    {{- range $pages -}}
+        {{- $s.Add (.Date.Format "2006-01-02") 1 -}}
+    {{- end -}}
+
+    {{- $first := (index ($pages.ByDate) 0).Date -}}
+    {{- $offFirst := mod (add (int $first.Weekday) 6) 7 -}}
+    {{- $rawStart := $first.AddDate 0 0 (sub 0 $offFirst) -}}
+    {{- $offNow := mod (add (int $now.Weekday) 6) 7 -}}
+    {{- $endMonday := $now.AddDate 0 0 (sub 0 $offNow) -}}
+    {{- /* 最多只展示最近 52 周（约一年），有更早的记录也随当前周向前滚动 */ -}}
+    {{- $windowStart := $endMonday.AddDate 0 0 -357 -}}
+    {{- $start := $rawStart -}}
+    {{- if $rawStart.Before $windowStart -}}
+        {{- $start = $windowStart -}}
+    {{- end -}}
+    {{- $days := int (div (sub (time.AsTime ($endMonday.Format "2006-01-02")).Unix (time.AsTime ($start.Format "2006-01-02")).Unix) 86400) -}}
+    {{- $weeks := add (div $days 7) 1 -}}
+    {{- $total := len $pages -}}
+    {{- $firstDate := time.AsTime ($first.Format "2006-01-02") -}}
+    {{- $todayDate := time.AsTime ($now.Format "2006-01-02") -}}
+    {{- $span := int (add (div (sub $todayDate.Unix $firstDate.Unix) 86400) 1) -}}
+    {{- $active := 0 -}}
+    {{- range $k, $v := $s.Values -}}
+        {{- if gt $v 0 -}}{{- $active = add $active 1 -}}{{- end -}}
+    {{- end -}}
+
+    {{- $digits := slice "〇" "一" "二" "三" "四" "五" "六" "七" "八" "九" -}}
+    {{- $yearCN := "" -}}
+    {{- range split (printf "%d" $now.Year) "" -}}
+        {{- $yearCN = printf "%s%s" $yearCN (index $digits (int .)) -}}
+    {{- end -}}
+    {{- $stems := slice "甲" "乙" "丙" "丁" "戊" "己" "庚" "辛" "壬" "癸" -}}
+    {{- $branches := slice "子" "丑" "寅" "卯" "辰" "巳" "午" "未" "申" "酉" "戌" "亥" -}}
+    {{- $gz := printf "%s%s" (index $stems (mod (sub $now.Year 4) 10)) (index $branches (mod (sub $now.Year 4) 12)) -}}
+
+    <section class="archives-heat{{ if gt $weeks 26 }} archives-heat--year{{ end }}" aria-label="行迹热力图">
+        <h2 class="archives-heat__title">
+            <span class="archives-heat__title-main">行迹</span>
+            <span class="archives-heat__title-sub">{{ $yearCN }}年 · {{ $gz }}</span>
+        </h2>
+        <div class="archives-heat__body">
+        <div class="archives-heat__left">
+            <div class="archives-heat__grid-wrap">
+                <div class="archives-heat__months" style="--heat-cols: {{ $weeks }};">
+                    {{- $lastCol := -9 -}}
+                    {{- range $w := seq 0 (sub $weeks 1) -}}
+                        {{- $weekStart := $start.AddDate 0 0 (mul $w 7) -}}
+                        {{- $label := 0 -}}
+                        {{- range $d := seq 0 6 -}}
+                            {{- $day := $weekStart.AddDate 0 0 $d -}}
+                            {{- if eq $day.Day 1 -}}{{- $label = int $day.Month -}}{{- end -}}
+                        {{- end -}}
+                        {{- if and (eq $w 0) (eq $label 0) -}}
+                            {{- $label = int $start.Month -}}
+                        {{- end -}}
+                        {{- /* 起始月之后的月份若紧贴（2 周内）开始，就不标起始残月，避免两枚标签重叠 */ -}}
+                        {{- if and (eq $w 0) (gt $label 0) (gt $weeks 2) -}}
+                            {{- range $nw := slice 1 2 -}}
+                                {{- $ws := $start.AddDate 0 0 (mul $nw 7) -}}
+                                {{- range $d := seq 0 6 -}}
+                                    {{- $day := $ws.AddDate 0 0 $d -}}
+                                    {{- if eq $day.Day 1 -}}{{- $label = 0 -}}{{- end -}}
+                                {{- end -}}
+                            {{- end -}}
+                        {{- end -}}
+                        {{- if gt $label 0 -}}
+                            {{- $col := add $w 1 -}}
+                            {{- if gt $col (sub $weeks 1) -}}{{- $col = sub $weeks 1 -}}{{- end -}}
+                            {{- if ge (sub $col $lastCol) 3 -}}
+                                {{- $lastCol = $col -}}
+                                <span class="archives-heat__month" style="grid-column: {{ $col }} / span 2;">{{ $label }}月</span>
+                            {{- end -}}
+                        {{- end -}}
+                    {{- end -}}
+                </div>
+                <div class="archives-heat__row">
+                    <div class="archives-heat__weekdays" aria-hidden="true">
+                        <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span></span>
+                    </div>
+                    <div class="archives-heat__grid" style="--heat-cols: {{ $weeks }};">
+                        {{- $curStreak := 0 -}}
+                        {{- $maxStreak := 0 -}}
+                        {{- range $w := seq 0 (sub $weeks 1) -}}
+                            {{- $weekStart := $start.AddDate 0 0 (mul $w 7) -}}
+                            {{- range $d := seq 0 6 -}}
+                                {{- $day := $weekStart.AddDate 0 0 $d -}}
+                                {{- $k := $day.Format "2006-01-02" -}}
+                                {{- $n := $s.Get $k | default 0 -}}
+                                {{- $lv := 0 -}}
+                                {{- if ge $n 7 -}}{{- $lv = 4 -}}{{- else if ge $n 4 -}}{{- $lv = 3 -}}{{- else if ge $n 2 -}}{{- $lv = 2 -}}{{- else if ge $n 1 -}}{{- $lv = 1 -}}{{- end -}}
+                                {{- if gt $n 0 -}}
+                                    {{- $curStreak = add $curStreak 1 -}}
+                                    {{- if gt $curStreak $maxStreak -}}{{- $maxStreak = $curStreak -}}{{- end -}}
+                                {{- else -}}
+                                    {{- $curStreak = 0 -}}
+                                {{- end -}}
+                                <span class="archives-heat__cell archives-heat__cell--lv{{ $lv }}" style="grid-column: {{ add $w 1 }}; grid-row: {{ add $d 1 }};"{{ if gt $n 0 }} data-n="{{ $n }}" title="{{ $day.Format "2006-01-02" }} · {{ $n }} 篇"{{ end }}></span>
+                            {{- end -}}
+                        {{- end -}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="archives-heat__stats">
+            <div><div class="archives-heat__num">{{ $total }}<small>篇</small></div><div class="archives-heat__label">总篇数</div></div>
+            <div><div class="archives-heat__num">{{ $active }}<small>天</small></div><div class="archives-heat__label">有记之日</div></div>
+            <div><div class="archives-heat__num">{{ $maxStreak }}<small>天</small></div><div class="archives-heat__label">最长连续</div></div>
+            <div><div class="archives-heat__num">{{ $span }}<small>天</small></div><div class="archives-heat__label">落笔跨度</div></div>
+        </div>
+        </div>
+    </section>
+{{- end -}}

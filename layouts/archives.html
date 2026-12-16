@@ -1,5 +1,6 @@
 {{ define "body-class" }}template-archives{{ end }}
 {{ define "main" }}
+    {{- $pages := partial "helper/pages.html" .Site.Home -}}
     <header class="archives-header">
         {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
         {{- with $taxonomy -}}
@@ -15,9 +16,10 @@
             </div>
             {{- end -}}
         {{- end }}
+        {{- with $pages }}
+            {{ partial "archives/heatmap.html" (dict "pages" . "now" now) }}
+        {{- end }}
     </header>
-
-    {{ $pages := partial "helper/pages.html" .Site.Home }}
 
     <div class="timeline">
         {{ range $pages.GroupByDate "2006" }}

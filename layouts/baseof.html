@@ -8,9 +8,11 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
         {{- block "head" . -}}{{ end }}
     </head>
-    <body class="{{ block `body-class` . }}{{ end }}">
+    <body class="{{ block `body-class` . }}{{ end }} flat-site">
         {{- partial "head/colorScheme" . -}}
 
+        {{- /* 全站统一顶部横向头部（取代原左侧栏），所有页面共用 */ -}}
+        {{ partial "sidebar/home-header.html" . }}
         {{/* The container is wider when there's any activated widget */}}
         {{- $hasWidget := false -}}
         {{- range .Site.Params.widgets -}}
@@ -19,9 +21,7 @@
             {{- end -}}
         {{- end -}}
         <div class="container main-container flex on-phone--column {{ if $hasWidget }}extended{{ else }}compact{{ end }}">
-            {{- block "left-sidebar" . -}}
-                {{ partial "sidebar/left.html" . }}
-            {{- end -}}
+            {{- block "left-sidebar" . -}}{{- end -}}
             {{- block "right-sidebar" . -}}{{ end }}
             <main class="main full-width">
                 {{- block "main" . }}{{- end }}

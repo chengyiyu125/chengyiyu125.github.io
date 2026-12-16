@@ -1,22 +1,34 @@
-{{- /* 回到顶部：滚过一屏后浮现，圆形按钮，与卡片同一套质感 */ -}}
-<button type="button" class="back-to-top" id="back-to-top" aria-label="回到顶部" title="回到顶部">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 19V5"></path>
-        <path d="M5 12l7-7 7 7"></path>
-    </svg>
-</button>
+{{- /* 快速跳转：回到顶部 / 前往底部，两者按需显隐并竖排固定在右下角 */ -}}
+<div class="quick-jump">
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="回到顶部" title="回到顶部">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"></path>
+            <path d="M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+    <button type="button" class="back-to-bottom" id="back-to-bottom" aria-label="前往底部" title="前往底部">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M19 12l-7 7-7-7"></path>
+        </svg>
+    </button>
+</div>
 <script>
     (function () {
-        var btn = document.getElementById('back-to-top');
-        if (!btn) return;
+        var topBtn = document.getElementById('back-to-top');
+        var bottomBtn = document.getElementById('back-to-bottom');
+        if (!topBtn || !bottomBtn) return;
 
-        var threshold = 600;
         var ticking = false;
 
         function update() {
-            var y = window.pageYOffset || document.documentElement.scrollTop;
-            btn.classList.toggle('is-visible', y > threshold);
+            var doc = document.documentElement;
+            var y = window.pageYOffset || doc.scrollTop;
+            var max = Math.max(0, doc.scrollHeight - window.innerHeight);
+            topBtn.classList.toggle('is-visible', y > 600);
+            bottomBtn.classList.toggle('is-visible', max - y > 240);
             ticking = false;
         }
 
@@ -27,11 +39,21 @@
         }
 
         window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
         update();
 
-        btn.addEventListener('click', function () {
+        function scrollToY(top) {
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+        }
+
+        topBtn.addEventListener('click', function () {
+            scrollToY(0);
+        });
+
+        bottomBtn.addEventListener('click', function () {
+            var doc = document.documentElement;
+            scrollToY(Math.max(0, doc.scrollHeight - window.innerHeight));
         });
     })();
 </script>

@@ -34,6 +34,7 @@ theme = "hugo-theme-stack"
     compact = false
     avatar = "img/caishen-baobao-center.png"
     subtitle = "我见人间自在，无非山里逍遥。"
+    nickname = "维垣"
 
   [params.article]
     headingAnchor = true
