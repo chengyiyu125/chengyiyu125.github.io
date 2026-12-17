@@ -16,7 +16,9 @@
             </div>
             {{- end -}}
         {{- end }}
-        {{- with $pages }}
+        {{- /* 行迹热力图统计全站内容（含一隙），时间轴列表仍沿用 mainSections */ -}}
+        {{- $heatPages := $pages | union (where .Site.RegularPages "Type" "moments") -}}
+        {{- with $heatPages }}
             {{ partial "archives/heatmap.html" (dict "pages" . "now" now) }}
         {{- end }}
     </header>
