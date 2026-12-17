@@ -2,7 +2,7 @@
     {{- /* 一隙：碎碎念时间流。每条是一个 content/moments/*.md，
            front matter 只需 date（可选 tags），正文即内容，标题不显示。 */ -}}
     <header class="moments-header">
-        <h1 class="moments-title">{{ .Title }}</h1>
+        <h3 class="section-title">{{ T "list.section" }}·{{ .Title }}</h3>
         {{ with .Params.description }}
             <p class="moments-desc">{{ . }}</p>
         {{ end }}

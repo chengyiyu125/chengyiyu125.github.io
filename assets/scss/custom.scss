@@ -2385,9 +2385,12 @@ body.flat-site .section-card .section-term {
 }
 
 body.flat-site .section-card .section-description {
-    font-size: 1.45rem;
+    /* 与一隙诗句 .moments-desc 同款：楷体、小字、淡色 */
+    font-family: var(--kai-font-family);
+    font-size: 1.35rem;
     line-height: 1.8;
-    color: var(--card-text-color-secondary);
+    letter-spacing: 0.05em;
+    color: var(--card-text-color-tertiary);
 }
 
 body.flat-site .article-list--compact {

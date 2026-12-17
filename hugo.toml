@@ -106,13 +106,13 @@ theme = "hugo-theme-stack"
   identifier = "moments"
   name = "一隙"
   url = "/moments/"
-  weight = 35
+  weight = 45
   [menu.main.params]
     icon = "glint"
 
 [[menu.main]]
   identifier = "essays"
-  name = "狐言"
+  name = "鱼声"
   url = "/essays/"
   weight = 40
   [menu.main.params]
