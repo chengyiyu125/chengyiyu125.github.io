@@ -3146,3 +3146,31 @@ body.flat-site .related-list__meta {
     max-width: 1116px;
     margin-inline: auto;
 }
+
+/* 读书笔记里的长条海报（如年度阅读报告）：居中成窄条，点击看原图 */
+.article-content .reading-report {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2.2em auto 1.4em;
+}
+.article-content .reading-report a {
+    display: block;
+    line-height: 0;
+}
+.article-content .reading-report img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--card-separator-color, rgba(0, 0, 0, 0.08));
+    border-radius: 4px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+}
+.article-content .reading-report figcaption {
+    margin-top: 12px;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--card-text-color-tertiary);
+    text-align: center;
+}
