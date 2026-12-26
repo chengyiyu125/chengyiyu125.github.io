@@ -1059,6 +1059,12 @@ html[data-scheme="dark"] .pagination .page-link.current {
     text-indent: 2em;
 }
 
+/* 段内用了强制换行（<br>）的逐行排版：取消首行缩进，避免只有首行缩进、其余行顶格 */
+.section-essays .article-content > p:has(br),
+.section-booknotes .article-content > p:has(br) {
+    text-indent: 0;
+}
+
 /* 引用块本身就带缩进，不再叠加 */
 .section-essays .article-content blockquote p,
 .section-booknotes .article-content blockquote p {
@@ -3173,4 +3179,19 @@ body.flat-site .related-list__meta {
     letter-spacing: 0.08em;
     color: var(--card-text-color-tertiary);
     text-align: center;
+}
+
+/* 正文加粗：黑色加粗配浅黄底纹（荧光笔划重点效果） */
+.article-content strong,
+.article-content b {
+    font-weight: 700;
+    color: inherit;
+    background: linear-gradient(to bottom, transparent 52%, #ffe898 52%);
+    padding: 0 0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+html[data-scheme="dark"] .article-content strong,
+html[data-scheme="dark"] .article-content b {
+    background: linear-gradient(to bottom, transparent 52%, rgba(255, 224, 130, 0.38) 52%);
 }

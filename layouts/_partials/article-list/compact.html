@@ -18,11 +18,14 @@
                     <span class="article-description">{{ $desc }}</span>
                 </footer>
             {{- else if $inTerm -}}
-                {{- $text := $page.Summary | plainify | htmlUnescape | chomp -}}
-                {{- $text = strings.TrimSpace (strings.TrimPrefix (strings.TrimSpace $page.Title) $text) -}}
-                {{- with $text }}
-                    <p class="article-excerpt">{{ . | truncate 90 }}</p>
-                {{- end }}
+                {{- /* 摘要：只在文章显式写了 summary 时显示；没有就只显示标题 */ -}}
+                {{- with $page.Params.summary -}}
+                    {{- $text := . | markdownify | plainify | htmlUnescape | chomp -}}
+                    {{- $text = strings.TrimSpace (strings.TrimPrefix (strings.TrimSpace $page.Title) (strings.TrimSpace $text)) -}}
+                    {{- with $text }}
+                    <p class="article-excerpt">{{ . | truncate 70 }}</p>
+                    {{- end -}}
+                {{- end -}}
             {{- else if not $page.Date.IsZero }}
                 <footer class="article-meta">
                     <time datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">
