@@ -21,24 +21,14 @@
 <div class="home-head-slot">
 <div class="home-head-wrap">
     <header class="home-head">
-        <div class="home-head__top">
-            <div class="home-head__brand">
-                {{ if .IsHome }}
-                    <h1 class="home-head__name"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
-                {{ else }}
-                    <p class="home-head__name"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></p>
-                {{ end }}
-                {{ with .Site.Params.sidebar.subtitle }}
-                    <p class="home-head__sub">{{ . }}</p>
-                {{ end }}
-            </div>
-            {{ if .Site.Params.colorScheme.toggle }}
+        {{ if .Site.Params.colorScheme.toggle }}
+            <div class="home-head__top">
                 <button class="home-head__tool" id="dark-mode-toggle" type="button" title="{{ T `darkMode` }}" aria-label="{{ T `darkMode` }}">
                     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
                 </button>
-            {{ end }}
-        </div>
+            </div>
+        {{ end }}
 
         <div class="home-head__identity">
             {{ with $avatar }}
@@ -69,6 +59,10 @@
                 </nav>
             </div>
         </div>
+
+        {{ with .Site.Params.sidebar.subtitle }}
+            <p class="home-head__sub">{{ . }}</p>
+        {{ end }}
     </header>
 </div>
 </div>
