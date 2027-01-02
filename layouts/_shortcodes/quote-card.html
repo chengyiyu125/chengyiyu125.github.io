@@ -1,0 +1,27 @@
+{{- /*
+  引文卡：摘句 / 台词，正文缩进排版，右下落款（作者 + 出处）。
+  用法：
+    {{< quote-card author="电影" source="《寻梦环游记》" >}}
+    死亡不是一切的终点，遗忘才是
+    {{< /quote-card >}}
+  参数：
+    author  作者 / 说话人 / 机构，可省
+    source  书名 / 篇名 / 影片名，可省；落款会加虚线下划线
+    link    给 source 加链接，可省（也兼容 url 参数）
+*/ -}}
+{{- $author := .Get "author" | default "" -}}
+{{- $source := .Get "source" | default "" -}}
+{{- $link := .Get "link" | default (.Get "url") | default "" -}}
+{{- $body := .Inner | markdownify -}}
+<blockquote class="quote-card">
+    <div class="quote-card__body">{{ $body }}</div>
+    {{- if or $author $source $link }}
+    <footer class="quote-card__source">
+        {{- with $author }}<span class="quote-card__author">{{ . }}</span>{{ end }}
+        {{- if $source }}
+            {{- if $link }}<a href="{{ $link }}" rel="noopener noreferrer"><cite>{{ $source }}</cite></a>
+            {{- else }}<cite>{{ $source }}</cite>{{ end }}
+        {{- else if $link }}<a href="{{ $link }}" rel="noopener noreferrer"><cite>{{ $link }}</cite></a>{{ end }}
+    </footer>
+    {{- end }}
+</blockquote>

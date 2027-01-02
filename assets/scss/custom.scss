@@ -129,6 +129,186 @@
     border-radius: 3px;
 }
 
+/* 引文卡（quote-card 短代码）：纸面摘句，左右大引号、右下署名加虚线。
+   只命中带 .quote-card 的引用块，普通 > 引用与藏诗笺保持原样。 */
+.article-content blockquote.quote-card {
+    --quote-mark-color: #d7a0a7;
+    position: relative;
+    margin: 2.2em 0 2.4em;
+    padding: 0.35em clamp(2.6em, 7vw, 3.6em) 0.1em clamp(2.6em, 7vw, 3.6em);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    width: auto;
+    color: var(--card-text-color-main);
+}
+
+:root[data-scheme="dark"] .article-content blockquote.quote-card {
+    --quote-mark-color: #bf8a93;
+}
+
+.article-content blockquote.quote-card .quote-card__body {
+    position: relative;
+}
+
+.article-content blockquote.quote-card .quote-card__body::before,
+.article-content blockquote.quote-card .quote-card__body::after {
+    position: absolute;
+    font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--quote-mark-color);
+    pointer-events: none;
+    user-select: none;
+}
+
+.article-content blockquote.quote-card .quote-card__body::before {
+    content: "“";
+    top: -0.1em;
+    left: -1.25em;
+    font-size: 2.7em;
+}
+
+.article-content blockquote.quote-card .quote-card__body::after {
+    content: "”";
+    right: -0.15em;
+    bottom: -0.5em;
+    font-size: 1.8em;
+}
+
+.article-content blockquote.quote-card .quote-card__body > p {
+    margin: 0;
+}
+
+.article-content blockquote.quote-card .quote-card__body > p + p {
+    margin-top: 0.55em;
+}
+
+.article-content blockquote.quote-card .quote-card__source {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.55em;
+    margin-top: 0.9em;
+    font-size: 0.8em;
+    line-height: 1.7;
+    letter-spacing: 0.05em;
+    color: var(--card-text-color-secondary);
+}
+
+.article-content blockquote.quote-card .quote-card__source::before {
+    content: "——";
+}
+
+.article-content blockquote.quote-card .quote-card__source cite {
+    font-style: normal;
+    padding-bottom: 0.14em;
+    border-bottom: 1px dashed currentColor;
+}
+
+.article-content blockquote.quote-card .quote-card__source a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.article-content blockquote.quote-card .quote-card__source a:hover cite {
+    color: var(--accent-color);
+}
+
+/* ===== 文本折叠（details 短代码）：原生 details，纸面小卡 ===== */
+.article-content details.text-fold {
+    margin: 1.4em 0;
+    border: 1px solid var(--card-border-color);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent-color) 4%, transparent);
+    overflow: hidden;
+}
+
+.article-content details.text-fold > summary {
+    position: relative;
+    padding: 0.65em 1em 0.65em 2.3em;
+    list-style: none;
+    cursor: pointer;
+    color: var(--card-text-color-main);
+    letter-spacing: 0.03em;
+    user-select: none;
+    transition: color 0.2s ease;
+}
+
+.article-content details.text-fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+.article-content details.text-fold > summary::before {
+    content: "";
+    position: absolute;
+    left: 1em;
+    top: 50%;
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.55;
+    transform: translateY(-65%) rotate(-45deg);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.article-content details.text-fold[open] > summary {
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--card-separator-color);
+}
+
+.article-content details.text-fold[open] > summary::before {
+    opacity: 0.85;
+    transform: translateY(-35%) rotate(45deg);
+}
+
+.article-content details.text-fold > summary:hover {
+    color: var(--accent-color);
+}
+
+.article-content details.text-fold > summary:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -2px;
+}
+
+.article-content details.text-fold > .text-fold__body {
+    padding: 0.85em 1.15em 0.95em;
+}
+
+.article-content details.text-fold > .text-fold__body > :first-child {
+    margin-top: 0;
+}
+
+.article-content details.text-fold > .text-fold__body > :last-child {
+    margin-bottom: 0;
+}
+
+/* ===== 文本黑幕（shady 短代码）：黑底藏字，悬停 / 轻点 / 键盘聚焦显露白字 ===== */
+.article-content .shady {
+    color: #000;
+    font-weight: bold;
+    padding: 0 0.14em;
+    border-radius: 2px;
+    background-color: #000;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.article-content .shady:hover,
+.article-content .shady:focus-visible,
+.article-content .shady.is-open {
+    color: #fff;
+}
+
+.article-content .shady:focus-visible {
+    outline: 1px dashed var(--accent-color);
+    outline-offset: 2px;
+}
+
 /* 引用块里只放一行藏诗笺时，竖线要看得见、上下别空成一条灰带 */
 .article-content blockquote:has(> p > .spoiler:only-child) {
     border-left-color: color-mix(in srgb, var(--accent-color) 40%, transparent);

@@ -1,0 +1,5 @@
+{{- /*
+  文本黑幕：黑底藏字，悬停、轻点或键盘聚焦后显露出白字。
+  用法：{{< shady >}}黑幕里的文字{{< /shady >}}
+*/ -}}
+<span class="shady" role="button" tabindex="0" aria-label="轻点显示黑幕内容">{{- .Inner | strings.TrimSpace -}}</span>

@@ -1,0 +1,13 @@
+{{- /*
+  文本折叠：原生 details / summary，收起长注、附录、剧透等。
+  用法：
+    {{< details "点开看注" >}}
+    正文，支持 Markdown；多段、列表、代码块都行。
+    {{< /details >}}
+*/ -}}
+{{- $title := .Get 0 | default "展开阅读" -}}
+{{- $body := .Inner | markdownify -}}
+<details class="text-fold">
+    <summary>{{ $title | markdownify }}</summary>
+    <div class="text-fold__body">{{ $body }}</div>
+</details>

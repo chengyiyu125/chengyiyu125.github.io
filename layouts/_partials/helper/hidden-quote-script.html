@@ -1,27 +1,27 @@
 {{- /*
-  藏诗笺：桌面靠悬停看清，触屏轻点揭开、再点盖上；键盘回车 / 空格同样可揭。
-  只在用到 hidden 短代码的页面上输出一次；列表页（如「一隙」）看子页面有没有用到。
+  藏诗笺 / 文本黑幕：桌面靠悬停看清，触屏轻点揭开、再点盖上；键盘回车 / 空格同样可揭。
+  只在用到 hidden 或 shady 短代码的页面上输出一次；列表页（如「一隙」）看子页面有没有用到。
 */ -}}
 {{- $need := false -}}
 {{- if .IsPage -}}
-    {{- $need = .HasShortcode "hidden" -}}
+    {{- $need = or (.HasShortcode "hidden") (.HasShortcode "shady") -}}
 {{- else -}}
     {{- range .RegularPages -}}
-        {{- if .HasShortcode "hidden" -}}{{- $need = true -}}{{- end -}}
+        {{- if or (.HasShortcode "hidden") (.HasShortcode "shady") -}}{{- $need = true -}}{{- end -}}
     {{- end -}}
 {{- end -}}
 {{- if $need -}}
 <script>
     (function () {
         document.addEventListener('click', function (e) {
-            var spot = e.target.closest ? e.target.closest('.spoiler') : null;
+            var spot = e.target.closest ? e.target.closest('.spoiler, .shady') : null;
             if (!spot) return;
             spot.classList.toggle('is-open');
         });
 
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter' && e.key !== ' ') return;
-            var spot = e.target.closest ? e.target.closest('.spoiler') : null;
+            var spot = e.target.closest ? e.target.closest('.spoiler, .shady') : null;
             if (!spot) return;
             e.preventDefault();
             spot.classList.toggle('is-open');
